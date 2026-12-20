@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EgoLoong: An integrated wearable system enables high-precision multimodal capture of dexterous manipulation</title><meta name="description" content="EgoLoong combines head-mounted cameras, wrist markers and tactile gloves to capture dexterous human manipulation and replay it on a dual-arm robot."><meta property="og:title" content="EgoLoong: An integrated wearable system enables high-precision multimodal capture of dexterous manipulation"><meta property="og:description" content="EgoLoong combines head-mounted cameras, wrist markers and tactile gloves to capture dexterous human manipulation and replay it on a dual-arm robot."><meta property="og:image" content="./media/hero.jpg"><meta property="og:type" content="website"><link rel="icon" href="./media/mark.svg" type="image/svg+xml"><style>*{box-sizing:border-box}
+:root{font:16px/1.6 "Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#172431;background:white;--teal:#006c65;scroll-behavior:smooth;scroll-padding-top:64px}
+body,h1,h2,p,figure{margin:0}
+html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none!important}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:none;border:none;padding:0}
+svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+:focus-visible{outline:3px solid #16cdb7;outline-offset:4px}
+header{position:relative;isolation:isolate;color:white;background:#14202b;min-height:clamp(552px,73svh,860px);display:grid;place-items:center;text-align:center;padding:82px 24px}
+#hero,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.shade{z-index:-1;background:linear-gradient(180deg,#03111e59,#020f1e85 34%,#020e1c91 69%,#030e19a3)}
+.intro{text-shadow:0 2px 16px #08162745}
+h1{font-size:clamp(76px,7.9vw,124px);line-height:1.07;letter-spacing:-.06em;font-weight:750}
+.subtitle{font-size:clamp(25px,2.2vw,38px);line-height:1.26;letter-spacing:-.023em;max-width:28em;font-weight:600;margin:20px auto 0;text-wrap:balance}
+.affiliation{font-size:clamp(16px,1.35vw,21px);font-weight:500;line-height:1.45;margin:18px auto 0;text-wrap:balance;text-shadow:0 1px 6px #05101dc9}
+.affiliation span{display:block}
+.actions,.actions>*,#language,#pause,#close{display:flex;align-items:center;justify-content:center;gap:.58em}
+.actions{margin-top:32px;gap:14px;font-weight:600;text-shadow:none}
+.actions>*,#language,#pause,#close{border:1px solid #ffffff95;border-radius:60px;background:#0b151f59;backdrop-filter:blur(9px);transition:background .15s}
+.actions>*{padding:12px 24px;line-height:1.5;background:white;color:#142532;min-width:144px;font-size:17px}
+.actions>*:hover{background:#e0f7f2}
+#abstract .summary,#conclusion .summary{margin-bottom:0}
+#conclusion ul{padding-left:1.25em;margin:1.15em 0}
+#conclusion li{padding-left:.25em}
+#conclusion li+li{margin-top:.75em}
+#conclusion li::marker{color:var(--teal)}
+#abstract p+p{margin-top:1em}
+#language:hover,#pause:hover,#close:hover{background:#101e2caf}
+#language,#pause{position:absolute;right:clamp(20px,2.8vw,50px);font-weight:600;font-size:14px}
+#language{top:26px;padding:7px 15px}
+#pause,#close{width:42px;height:42px;bottom:26px;font-size:16px}
+#pause:not(.stopped) .play,#pause.stopped .pause{display:none}
+.progress{position:absolute;inset:auto 0 0;height:3px;background:#58e4c6;transform:scaleX(0);transform-origin:left}
+nav{position:sticky;top:0;background:#fffffff5;backdrop-filter:blur(12px);z-index:2;box-shadow:0 1px #dfe6e9}
+nav div{margin:auto;max-width:840px;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+nav a{position:relative;display:block;line-height:64px;font-size:16px;color:#596472;font-weight:600}
+nav a[aria-current],nav a:hover{color:var(--teal)}
+nav a[aria-current]:after{position:absolute;content:"";background:currentColor;inset:auto 0 0;height:3px}
+main{max-width:900px;padding:0 24px;margin:auto}
+section{padding:66px 0 62px}
+section+section{border-top:1px solid #dbe1e5}
+h2{display:flex;gap:.45em;align-items:baseline;font-size:clamp(30px,2.65vw,42px);line-height:1.18;letter-spacing:-.036em;text-wrap:balance}
+.summary{font-size:19px;line-height:1.72;margin:20px 0 34px;color:#3f4b59}
+.summary strong{color:#142e39;font-weight:650}
+html[lang=zh-CN] .summary{line-height:1.9}
+figure{margin:0 auto}
+.enlarge{position:relative;display:block;cursor:zoom-in}
+img,video{display:block;width:100%;height:auto}
+.magnify{position:absolute;right:-12px;top:-12px;display:grid;place-items:center;border-radius:50%;color:#233746;width:37px;height:37px;background:white;box-shadow:0 2px 10px #00152422;border:1px solid #d6dfe4}
+.enlarge:hover .magnify{background:#133343;color:white}
+figcaption{margin:16px auto 0;text-align:center;color:#56626e;font-size:15px;line-height:1.5;text-wrap:balance}
+.clip{margin-top:40px}
+.clip video{background:#000;border-radius:10px;aspect-ratio:16/9}
+footer{text-align:center;font-size:14px;padding:44px 24px;background:#f5f8f9;color:#56626e}
+footer>a{font-size:20px;font-weight:700;color:#1e3544;letter-spacing:-.035em}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:none;overflow:hidden;padding:0;margin:auto;background:transparent;color:white;max-width:none;max-height:none}
+dialog::backdrop{background:#04101cf2}
+#close{position:fixed;top:12px;right:16px;z-index:2;background:#091623c9}
+#stage{width:100vw;height:100dvh;overflow:auto;display:flex;align-items:flex-start}
+#stage img{margin:auto;flex:none}
+#stage img{background:white;cursor:zoom-in;max-width:98vw;max-height:94dvh;width:auto;object-fit:contain}
+#stage img.zoom{cursor:zoom-out;max-width:none;max-height:none;width:max(1400px,125vw)}
+@media(max-width:760px){
+  header{min-height:clamp(510px,72svh,695px);padding:76px 20px}
+  h1{font-size:clamp(50px,14vw,83px)}
+  .subtitle{font-size:clamp(20px,4.8vw,28px);margin-top:18px;line-height:1.32}
+  .affiliation{font-size:clamp(14px,3.6vw,17px);margin-top:15px}
+  .actions{font-size:14px;gap:10px;margin-top:27px}
+  .actions>*{padding:11px 15px;min-width:132px;font-size:16px}
+  #language{top:17px;font-size:13px}
+  #pause{bottom:15px;width:36px;height:36px}
+  nav div{padding:0 14px}
+  nav a{font-size:clamp(12px,2.08vw,15px);line-height:53px;letter-spacing:-.02em}
+  html[lang=zh-CN] nav a{font-size:15px}
+  :root{scroll-padding-top:53px}
+  main{padding:0 20px}
+  section{padding:42px 0}
+  h2{font-size:clamp(26px,5.3vw,34px)}
+  .summary{font-size:17px;line-height:1.65;margin:16px 0 26px}
+  figcaption{font-size:14px;margin-top:12px}
+  .magnify{width:30px;height:30px;font-size:14px}
+  .clip{margin-top:28px}
+}
+@media(max-width:380px){
+  .actions>*{padding:10px;min-width:116px;font-size:15px}
+  nav div{padding:0 8px}
+  nav a{font-size:3vw}
+}
+@media(max-width:610px){
+  html[lang=en]{scroll-padding-top:84px}
+  html[lang=en] nav div{display:flex;flex-wrap:wrap;padding:0 4px;text-align:center;justify-content:space-around}
+  html[lang=en] nav a{font-size:clamp(12px,3.25vw,15px);line-height:42px;flex:1 0 auto}
+  html[lang=en] nav a:nth-child(1){flex-basis:21%}
+  html[lang=en] nav a:nth-child(2){flex-basis:19%}
+  html[lang=en] nav a:nth-child(3){flex-basis:26%}
+  html[lang=en] nav a:nth-child(4){flex-basis:34%}
+  html[lang=en] nav a:nth-child(n+5){flex-basis:25%}
+  html[lang=zh-CN] nav a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style></head> <body> <header id="top"> <video id="hero" src="./media/hero.mp4" poster="./media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video> <div class="shade"></div> <button id="language" type="button" aria-label="切换至中文"> <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg> <span lang="en">中文</span><span lang="zh-CN">EN</span> </button> <div class="intro"> <h1>EgoLoong</h1> <div class="subtitle"><span lang="en">An integrated wearable system enables high-precision multimodal capture of dexterous manipulation</span><span lang="zh-CN">面向灵巧操作高精度多模态采集的一体化可穿戴系统</span></div> <p class="affiliation"><span lang="en">National and Local Co-Build Humanoid Robotics Innovation Center, <span>Humanoid Robot (Shanghai) Co., Ltd.</span></span><span lang="zh-CN">国家地方共建人形机器人创新中心, <span>人形机器人（上海）有限公司</span></span></p> <div class="actions"> <a id="paper" href="https://github.com/ZDXB51/EgoLoong/releases/tag/Paper" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"></path></svg>
+<span lang="en">Paper</span><span lang="zh-CN">文献</span>
+</a> <a id="sample" href="https://github.com/ZDXB51/EgoLoong/releases/tag/Sample" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>
+<span lang="en">Sample</span><span lang="zh-CN">样例</span>
+</a> </div> </div> <button id="pause" aria-label="Pause background video"> <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"></path><path class="play" d="M6 4 20 12 6 20Z" fill="currentColor"></path></svg> </button> <div class="progress"></div> </header> <nav aria-label="Sections" data-zh="章节导航"> <div><a href="#abstract"><span lang="en">Abstract</span><span lang="zh-CN">摘要</span></a><a href="#system"><span lang="en">System</span><span lang="zh-CN">系统</span></a><a href="#calibration"><span lang="en">Calibration</span><span lang="zh-CN">标定</span></a><a href="#reconstruction"><span lang="en">Reconstruction</span><span lang="zh-CN">重建</span></a><a href="#processing"><span lang="en">Processing</span><span lang="zh-CN">处理</span></a><a href="#replay"><span lang="en">Robot replay</span><span lang="zh-CN">回放</span></a><a href="#conclusion"><span lang="en">Conclusion</span><span lang="zh-CN">结论</span></a></div> </nav> <main> <section id="abstract" aria-labelledby="abstract-heading"><h2 id="abstract-heading"><span lang="en">Abstract</span><span lang="zh-CN">摘要</span></h2><div class="summary" lang="en"><p>High-quality robot-free data are essential for pretraining embodied artificial intelligence (AI) models for dexterous manipulation. However, a fully integrated wearable system capable of acquiring accurate multimodal data is still lacking. Here, we present EgoLoong, a wearable system that integrates multimodal data acquisition, accurate motion reconstruction and efficient data processing to support the large-scale generation of high-quality robot-free training data.</p><p>A shared set of functional movements performed during a single wearing session is used to calibrate joint orientations, estimate subject-specific bone lengths and compensate for pose-dependent pressure offsets in the absence of contact. By integrating visual observations, wristband-based localisation and inertial skeletal estimates, the system reconstructs wrist and finger trajectories of both hands in the world coordinate frame. Experimental results show a root mean square error (RMSE) of 18.13 mm in fingertip positions, demonstrating the system’s ability to capture accurate multimodal training data for learning vision- and touch-based dexterous manipulation policies.</p><p>Furthermore, the data processing platform adopts dependency-aware parallel scheduling within each batch and pipelines computational stages across successive batches. This improves overall processing efficiency by reducing task waiting times and idle time of computational resources.</p></div><div class="summary" lang="zh-CN"><p>高质量的无机器人采集数据对灵巧操作具身智能模型的预训练至关重要。然而，目前仍缺少能够准确采集多模态数据的一体化可穿戴系统。为此，我们提出 EgoLoong，将多模态数据采集、精确运动重建和高效数据处理集成在一套可穿戴系统中，支持在无需机器人参与的情况下大规模采集高质量训练数据。</p><p>在一次佩戴过程中，使用者完成同一组功能性动作，系统即可标定关节朝向、估计个体骨长，并补偿无接触状态下随手部姿态变化的压力偏移。系统融合视觉观测、腕带定位与惯性骨架估计，在世界坐标系中重建双手的手腕和手指轨迹。实验结果表明，指尖位置的均方根误差（RMSE）为 18.13 mm，说明该系统能为基于视觉与触觉的灵巧操作策略学习提供精确的多模态训练数据。</p><p>此外，数据处理平台在每个批次内根据任务依赖关系进行并行调度，并在连续批次之间采用流水线方式执行各计算阶段。该方法减少了任务等待时间和计算资源闲置时间，提高了整体处理效率。</p></div></section>
+<section id="system" aria-labelledby="system-heading"> <h2 id="system-heading"><span lang="en">Wearable multimodal capture</span><span lang="zh-CN">可穿戴多模态采集系统</span></h2> <div class="summary"><span lang="en">EgoLoong records a person’s view, hand movements and contact pressure on a shared timeline. A head-mounted camera system tracks the scene, wrist markers locate each hand, and each glove uses <strong>16 inertial sensors and 68 pressure sensing sites</strong> to capture how the fingers move and where they touch an object.</span><span lang="zh-CN">EgoLoong 在同一时间轴上记录第一视角画面、双手动作和接触压力。头戴设备跟踪场景，腕带标记辅助定位双手，每只手套通过 <strong>16 个惯性传感器和 68 个压力测点</strong>记录手指如何运动、在何处接触物体。</span></div> <figure> <a href="./media/fig-1.png" class="enlarge" data-zh="放大图片：从可穿戴传感器采集、手部重建到机器人回放" aria-label="Enlarge From wearable sensors to hand reconstruction and robot replay"> <img width="874" height="735" loading="eager" src="./media/fig-1.png" alt="From wearable sensors to hand reconstruction and robot replay" data-alt="从可穿戴传感器采集、手部重建到机器人回放"> <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg></span> </a> <figcaption><span lang="en">From wearable sensors to hand reconstruction and robot replay</span><span lang="zh-CN">从可穿戴传感器采集、手部重建到机器人回放</span></figcaption> </figure>  </section>
+<section id="calibration" aria-labelledby="calibration-heading"> <h2 id="calibration-heading"><span lang="en">Glove calibration</span><span lang="zh-CN">手套运动、骨长与触觉标定</span></h2> <div class="summary"><span lang="en">After a single calibration sequence, joint angle RMSE across the five digits was <strong>4.55°–5.75°</strong>, mean bone length RMSE was <strong>below 1 mm</strong> for the index finger’s proximal and middle phalanges, and residual pressure without contact was <strong>0.0010–0.1131 kPa</strong>.</span><span lang="zh-CN">完成一组标定动作后，五指关节角均方根误差（RMSE）为 <strong>4.55°–5.75°</strong>，食指近节和中节指骨的骨长平均 RMSE 均<strong>低于 1 mm</strong>，无接触时的压力残差为 <strong>0.0010–0.1131 kPa</strong>。</span></div> <figure> <a href="./media/fig-2.png" class="enlarge" data-zh="放大图片：标定动作序列、骨长和关节角估计误差及压力残差" aria-label="Enlarge Calibration movements, bone length and joint angle errors, and pressure residuals"> <img width="895" height="1212" loading="lazy" src="./media/fig-2.png" alt="Calibration movements, bone length and joint angle errors, and pressure residuals" data-alt="标定动作序列、骨长和关节角估计误差及压力残差"> <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg></span> </a> <figcaption><span lang="en">Calibration movements, bone length and joint angle errors, and pressure residuals</span><span lang="zh-CN">标定动作序列、骨长和关节角估计误差及压力残差</span></figcaption> </figure> <figure class="clip"> <video src="./media/calibration.mp4" controls muted playsinline loop preload="none" poster="./media/calibration.jpg" width="1280" height="720" aria-label="Glove calibration sequence" data-zh="手套标定动作演示"></video> <figcaption><span lang="en">Glove calibration sequence</span><span lang="zh-CN">手套标定动作演示</span></figcaption> </figure> </section>
+<section id="reconstruction" aria-labelledby="reconstruction-heading"> <h2 id="reconstruction-heading"><span lang="en">Head and hand pose reconstruction</span><span lang="zh-CN">头部与双手位姿重建</span></h2> <div class="summary"><span lang="en">EgoLoong tracks the moving head camera and combines stereo vision, wrist markers and inertial measurements to reconstruct both hands in a common world coordinate frame. On the evaluated sequence, fusion reduced fingertip position RMSE from 47.14 mm with vision and stereo depth alone to <strong>18.13 mm</strong>, a reduction of <strong>61.55%</strong>.</span><span lang="zh-CN">系统跟踪头戴相机的运动，融合双目视觉、腕带标记和惯性测量，在统一的世界坐标系中重建双手姿态。在测试序列中，指尖位置均方根误差从仅使用视觉与双目深度时的 47.14 mm 降至 <strong>18.13 mm</strong>，降幅为 <strong>61.55%</strong>。</span></div> <figure> <a href="./media/fig-3.png" class="enlarge" data-zh="放大图片：四种传感器配置下的手部姿态与指尖位置误差" aria-label="Enlarge Hand poses and fingertip errors under four sensor configurations"> <img width="879" height="821" loading="lazy" src="./media/fig-3.png" alt="Hand poses and fingertip errors under four sensor configurations" data-alt="四种传感器配置下的手部姿态与指尖位置误差"> <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg></span> </a> <figcaption><span lang="en">Hand poses and fingertip errors under four sensor configurations</span><span lang="zh-CN">四种传感器配置下的手部姿态与指尖位置误差</span></figcaption> </figure> <figure class="clip"> <video src="./media/hands.mp4" controls muted playsinline loop preload="none" poster="./media/hands.jpg" width="1280" height="720" aria-label="Tracking both hands in the first-person view" data-zh="第一视角下的双手骨架跟踪"></video> <figcaption><span lang="en">Tracking both hands in the first-person view</span><span lang="zh-CN">第一视角下的双手骨架跟踪</span></figcaption> </figure> </section>
+<section id="processing" aria-labelledby="processing-heading"> <h2 id="processing-heading"><span lang="en">Parallel data processing</span><span lang="zh-CN">多模态数据并行处理</span></h2> <div class="summary"><span lang="en">EgoLoong Studio schedules processing tasks according to their dependencies, estimated runtimes and available CPU and GPU capacity. Across four tested batch sizes, dynamic scheduling cut total completion time by <strong>12.86% to 17.62%</strong> compared with the two-level parallel scheduler on the same hardware.</span><span lang="zh-CN">EgoLoong Studio 根据任务依赖关系、预计耗时和 CPU、GPU 的可用资源动态安排处理顺序。在四种测试批量下，与相同硬件上的双层并行调度基线相比，动态调度将总完成时间缩短了 <strong>12.86%–17.62%</strong>。</span></div> <figure> <a href="./media/fig-4.png" class="enlarge" data-zh="放大图片：EgoLoong Studio 数据平台、调度算法与实测完成时间" aria-label="Enlarge EgoLoong Studio, the scheduling algorithm and measured completion times"> <img width="874" height="879" loading="lazy" src="./media/fig-4.png" alt="EgoLoong Studio, the scheduling algorithm and measured completion times" data-alt="EgoLoong Studio 数据平台、调度算法与实测完成时间"> <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg></span> </a> <figcaption><span lang="en">EgoLoong Studio, the scheduling algorithm and measured completion times</span><span lang="zh-CN">EgoLoong Studio 数据平台、调度算法与实测完成时间</span></figcaption> </figure> <figure class="clip"> <video src="./media/processing.mp4" controls muted playsinline loop preload="none" poster="./media/processing.jpg" width="1280" height="720" aria-label="Synchronised playback of video, hand poses and action annotations in EgoLoong Studio" data-zh="EgoLoong Studio 中的视频、手部姿态与动作标注同步回放"></video> <figcaption><span lang="en">Synchronised playback of video, hand poses and action annotations in EgoLoong Studio</span><span lang="zh-CN">EgoLoong Studio 中的视频、手部姿态与动作标注同步回放</span></figcaption> </figure> </section>
+<section id="replay" aria-labelledby="replay-heading"> <h2 id="replay-heading"><span lang="en">Robot replay</span><span lang="zh-CN">机器人回放</span></h2> <div class="summary"><span lang="en">The robot pulled the box closer and placed all three workpieces inside, with trajectory errors relative to the human demonstration of <strong>5.07–11.93 mm</strong> for the left hand and <strong>6.87–10.76 mm</strong> for the right.</span><span lang="zh-CN">机器人复现了拉盒和三次抓放动作，与真人示范相比，左手轨迹误差为 <strong>5.07–11.93 mm</strong>，右手为 <strong>6.87–10.76 mm</strong>。</span></div> <figure> <a href="./media/fig-5.png" class="enlarge" data-zh="放大图片：真人示范、仿真与真机回放对比及左右手轨迹分析" aria-label="Enlarge Human demonstration, simulation and physical replay with left and right hand trajectories"> <img width="866" height="961" loading="lazy" src="./media/fig-5.png" alt="Human demonstration, simulation and physical replay with left and right hand trajectories" data-alt="真人示范、仿真与真机回放对比及左右手轨迹分析"> <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg></span> </a> <figcaption><span lang="en">Human demonstration, simulation and physical replay with left and right hand trajectories</span><span lang="zh-CN">真人示范、仿真与真机回放对比及左右手轨迹分析</span></figcaption> </figure> <figure class="clip"> <video src="./media/replay.mp4" controls muted playsinline loop preload="none" poster="./media/replay.jpg" width="1280" height="720" aria-label="Six synchronised views of the same task" data-zh="真人、仿真和真机六视角同步回放"></video> <figcaption><span lang="en">Six synchronised views of the same task</span><span lang="zh-CN">真人、仿真和真机六视角同步回放</span></figcaption> </figure> </section>
+<section id="conclusion" aria-labelledby="conclusion-heading"><h2 id="conclusion-heading"><span lang="en">Conclusion</span><span lang="zh-CN">结论</span></h2><div class="summary" lang="en"><p>EgoLoong provides a complete solution for turning human demonstrations into multimodal training data for dexterous manipulation.</p><ul><li><strong>One integrated workflow</strong> connects wearable data capture, 3D hand reconstruction and data processing with simulation and robot replay.</li><li><strong>Rapid calibration</strong> uses a single sequence of hand movements to align inertial sensors, estimate finger bone lengths and correct tactile pressure offsets.</li><li><strong>High-precision hand reconstruction</strong> reduced fingertip position RMSE from 47.14 mm with vision and stereo depth alone to <strong>18.13 mm</strong> with multimodal fusion, a <strong>61.55% reduction</strong>.</li><li><strong>Efficient parallel processing</strong> in EgoLoong Studio cut total processing time by <strong>12.86%–17.62%</strong> across four batch sizes compared with the baseline scheduler on the same hardware.</li></ul><p>EgoLoong synchronises first-person video, hand motion and contact pressure so researchers can collect demonstrations for robot learning without a robot on site.</p></div><div class="summary" lang="zh-CN"><p>EgoLoong 提供了一套完整的灵巧操作数据采集与处理方案，将真人示范转化为机器人学习所需的多模态训练数据。</p><ul><li><strong>一体化流程</strong>贯通可穿戴设备采集、双手三维重建、数据处理、仿真验证与真机回放。</li><li><strong>一套动作完成三项标定</strong>，快速校正惯性传感器朝向、估计个人指骨长度并补偿触觉压力偏移。</li><li><strong>高精度手部重建</strong>通过多模态融合，将指尖位置均方根误差（RMSE）从仅使用视觉和双目深度时的 47.14 mm 降至 <strong>18.13 mm</strong>，降幅达 <strong>61.55%</strong>。</li><li><strong>高效并行处理</strong>依托 EgoLoong Studio 的动态调度，在相同硬件和四种测试批量下，较基线调度算法将总处理时间缩短了 <strong>12.86%–17.62%</strong>。</li></ul><p>采集时无需部署机器人，EgoLoong 即可同步记录第一视角画面、双手动作与接触压力，为机器人从真人示范中学习灵巧操作提供数据基础。</p></div></section> </main> <footer> <a href="#top">EgoLoong ↑</a> </footer> <dialog id="viewer" aria-label="Media viewer" data-zh="媒体查看器"> <button id="close" aria-label="Close" data-zh="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button> <div id="stage"></div> </dialog> <script>(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => [...document.querySelectorAll(s)];
+  const hero = $('#hero'), dialog = $('#viewer'), stage = $('#stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let zh = false, paused = reduce.matches;
+  const links = all('nav a'), sections = all('main section');
+  const toggle = $('#pause');
+  function reflectPlayback(){
+    const off = hero.paused;
+    toggle.classList.toggle('stopped',off);
+    toggle.ariaLabel = zh ? (off?'播放背景视频':'暂停背景视频') : (off?'Play background video':'Pause background video');
+  }
+  function playback(){
+    if(paused || dialog.open || document.hidden || hero.getBoundingClientRect().bottom<=0) hero.pause();
+    else hero.play().catch(reflectPlayback);
+    reflectPlayback();
+  }
+  hero.onplay = hero.onpause = reflectPlayback;
+  hero.ontimeupdate = () => { $('.progress').style.transform='scaleX('+(hero.currentTime/hero.duration || 0)+')'; };
+  toggle.onclick=()=>{ paused=!hero.paused; playback(); };
+  document.addEventListener('visibilitychange', playback);
+  new IntersectionObserver(playback).observe(hero);
+  playback();
+  $('#language').onclick = () => {
+    zh=!zh;
+    document.documentElement.lang = zh?'zh-CN':'en';
+    $('#language').ariaLabel=zh?'Switch to English':'切换至中文';
+    for (const el of all('[data-zh]')) {
+      el.dataset.en ||= el.getAttribute('aria-label');
+      el.setAttribute('aria-label',zh?el.dataset.zh:el.dataset.en);
+    }
+    for (const el of all('[data-alt]')) {
+      el.dataset.original ||= el.alt;
+      el.alt=zh?el.dataset.alt:el.dataset.original;
+    }
+    reflectPlayback();
+    activeSection();
+  };
+  function activeSection(){
+    let n=0;
+    sections.forEach((section,i)=>{ if(section.getBoundingClientRect().top<window.innerHeight*.31)n=i; });
+    if (window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2) n=sections.length-1;
+    links.forEach((a,i)=>i===n?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  }
+  window.addEventListener('scroll',activeSection,{passive:true});
+  window.addEventListener('resize',activeSection);
+  activeSection();
+  const clips=all('.clip video');
+  const pauseOthers = current=>clips.forEach(v=>{if(v!==current)v.pause();});
+  clips.forEach(v=>{v.onplay=()=>pauseOthers(v);});
+  const clipObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)e.target.pause();}));
+  clips.forEach(v=>clipObserver.observe(v));
+  function openViewer(media){
+    pauseOthers(null);
+    stage.replaceChildren(media);
+    dialog.showModal();
+    playback();
+    stage.scrollTop=0;
+    stage.scrollLeft=0;
+  }
+  for(const link of all('.enlarge')){
+    link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      const img=new Image();
+      img.src=link.href;
+      img.alt=link.querySelector('img').alt;
+      img.onclick=event=>{
+        const x=event.offsetX/img.clientWidth,y=event.offsetY/img.clientHeight;
+        img.classList.toggle('zoom');
+        stage.scrollTo(x*img.clientWidth-stage.clientWidth/2,y*img.clientHeight-stage.clientHeight/2);
+      };
+      openViewer(img);
+    };
+  }
+  $('#close').onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog||e.target===stage)dialog.close();};
+  dialog.onclose=()=>{stage.replaceChildren();playback();};
+})();
+</script> </body> </html>

@@ -1,0 +1,67 @@
+---
+import { Content, frontmatter as meta } from '../paper.mdx';
+import css from '../styles/global.css?raw';
+import ui from '../ui.js?raw';
+const items = [['abstract','Abstract','摘要'],['system','System','系统'],['calibration','Calibration','标定'],['reconstruction','Reconstruction','重建'],['processing','Processing','处理'],['replay','Robot replay','回放'],['conclusion','Conclusion','结论']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{meta.title}</title>
+  <meta name="description" content={meta.description}/>
+  <meta property="og:title" content={meta.title}/>
+  <meta property="og:description" content={meta.description}/>
+  <meta property="og:image" content="./media/hero.jpg"/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="./media/mark.svg" type="image/svg+xml"/>
+  <style is:inline set:html={css}></style>
+</head>
+<body>
+<header id="top">
+  <video id="hero" src="./media/hero.mp4" poster="./media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="shade"></div>
+  <button id="language" type="button" aria-label="切换至中文">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    <span lang="en">中文</span><span lang="zh-CN">EN</span>
+  </button>
+  <div class="intro">
+    <h1>EgoLoong</h1>
+    <div class="subtitle"><span lang="en">{meta.title.split(': ')[1]}</span><span lang="zh-CN">面向灵巧操作高精度多模态采集的一体化可穿戴系统</span></div>
+    <p class="affiliation">
+      <span lang="en">National and Local Co-Build Humanoid Robotics Innovation Center, <span>Humanoid Robot (Shanghai) Co., Ltd.</span></span>
+      <span lang="zh-CN">国家地方共建人形机器人创新中心, <span>人形机器人（上海）有限公司</span></span>
+    </p>
+    <div class="actions">
+      <a id="paper" href={meta.paperUrl} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>
+        <span lang="en">Paper</span><span lang="zh-CN">文献</span>
+      </a>
+      <a id="sample" href={meta.sampleUrl} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span lang="en">Sample</span><span lang="zh-CN">样例</span>
+      </a>
+    </div>
+  </div>
+  <button id="pause" aria-label="Pause background video">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/><path class="play" d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
+  </button>
+  <div class="progress"></div>
+</header>
+<nav aria-label="Sections" data-zh="章节导航">
+  <div>{items.map(([id,en,zh])=><a href={'#'+id}><span lang="en">{en}</span><span lang="zh-CN">{zh}</span></a>)}</div>
+</nav>
+<main>
+  <Content />
+</main>
+<footer>
+  <a href="#top">EgoLoong ↑</a>
+</footer>
+<dialog id="viewer" aria-label="Media viewer" data-zh="媒体查看器">
+  <button id="close" aria-label="Close" data-zh="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div id="stage"></div>
+</dialog>
+<script is:inline set:html={ui}></script>
+</body>
+</html>

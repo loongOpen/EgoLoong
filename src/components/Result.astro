@@ -1,0 +1,18 @@
+---
+const {n,anchor,title,zh,width,height,caption,captionZh,video,label,labelZh}=Astro.props;
+---
+<section id={anchor} aria-labelledby={anchor+'-heading'}>
+  <h2 id={anchor+'-heading'}><span lang="en">{title}</span><span lang="zh-CN">{zh}</span></h2>
+  <div class="summary"><slot /></div>
+  <figure>
+    <a href={'./media/fig-'+n+'.png'} class="enlarge" data-zh={'放大图片：'+captionZh} aria-label={'Enlarge '+caption}>
+      <img width={width} height={height} loading={n===1?'eager':'lazy'} src={'./media/fig-'+n+'.png'} alt={caption} data-alt={captionZh} />
+      <span class="magnify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+    </a>
+    <figcaption><span lang="en">{caption}</span><span lang="zh-CN">{captionZh}</span></figcaption>
+  </figure>
+  {video && <figure class="clip">
+    <video src={'./media/'+video+'.mp4'} controls muted playsinline loop preload="none" poster={'./media/'+video+'.jpg'} width="1280" height="720" aria-label={label} data-zh={labelZh}></video>
+    <figcaption><span lang="en">{label}</span><span lang="zh-CN">{labelZh}</span></figcaption>
+  </figure>}
+</section>

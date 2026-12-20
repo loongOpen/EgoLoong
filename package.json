@@ -1,0 +1,14 @@
+{
+  "name": "egoloong",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node publish.mjs",
+    "preview": "astro preview --outDir ./docs",
+    "dev": "astro dev"
+  },
+  "dependencies": {
+    "astro": "5.18.0",
+    "@astrojs/mdx": "4.3.13"
+  }
+}
